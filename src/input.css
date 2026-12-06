@@ -1,0 +1,75 @@
+/*
+  Orbe — fonte do CSS.
+  Este arquivo é processado pelo Tailwind CSS e gera css/style.css,
+  que é o arquivo usado pelo index.html (funciona sem internet).
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Padrões visuais do Orbe (identidade única do sistema) */
+@layer components {
+  /* Itens do menu lateral */
+  .nav-link {
+    @apply flex shrink-0 items-center gap-3 rounded-lg px-4 py-2.5 text-sm text-orbe-side transition-colors hover:bg-white/5 hover:text-white;
+  }
+  .nav-link-active {
+    @apply bg-orbe-blue font-medium text-white hover:bg-orbe-blue;
+  }
+
+  /* Cartões brancos */
+  .card {
+    @apply rounded-2xl border border-orbe-line bg-white;
+  }
+
+  /* Ícone redondo de entrada/saída */
+  .icon-in {
+    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success-soft text-success;
+  }
+  .icon-out {
+    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orbe-bg text-orbe-ink;
+  }
+
+  /* Etiquetas de situação */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-success { @apply bg-success-soft text-success; }
+  .badge-warning { @apply bg-warning-soft text-warning; }
+  .badge-danger  { @apply bg-danger-soft text-danger; }
+
+  /* Filtros de período */
+  .chip {
+    @apply rounded-full border border-orbe-line bg-white px-3.5 py-1.5 text-sm text-orbe-muted transition-colors hover:border-orbe-blue hover:text-orbe-blue;
+  }
+  .chip-active {
+    @apply border-orbe-blue bg-orbe-blue-soft font-medium text-orbe-blue;
+  }
+
+  /* Botões da paginação */
+  .page-btn {
+    @apply flex h-8 w-8 items-center justify-center rounded-lg border border-orbe-line bg-white text-sm text-orbe-ink transition-colors hover:border-orbe-blue;
+  }
+  .page-btn-active {
+    @apply border-orbe-blue bg-orbe-blue text-white;
+  }
+
+  /* Campo de busca */
+  .search {
+    @apply flex items-center gap-2 rounded-lg border border-orbe-line bg-white px-3 text-sm text-orbe-subtle focus-within:border-orbe-blue;
+  }
+  .search input {
+    @apply w-full bg-transparent py-2 text-orbe-ink placeholder:text-orbe-subtle focus:outline-none;
+  }
+
+  /* Rótulos em caixa alta */
+  .label-caps {
+    @apply text-[11px] font-semibold uppercase tracking-wider;
+  }
+}
+
+/* Esconde a barra de rolagem do menu horizontal no celular */
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
